@@ -1,41 +1,29 @@
-import { useState } from "react";
-import Menu from "./Menu";
-import Feed from "./Feed";
-import Form from "./Form";
-import FormCard from "./FormCard";
-import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import LandingPage from "./LandingPage";
+import Login from "./Login";
+import WorkSpace from "./WorkSpace";
 
-function App() {
-    //variavel de estado para controlar a abertura do formulário de criação de listas
-     const [openForm, setOpenForm] = useState(false);
-
-     function mostrarForm() {
-        setOpenForm(true);
-     }
-
-     function fecharForm() {
-        setOpenForm(false);
-     }
-
-     //form para atividades/tarrefas
-     const [openFormCard, setOpenFormCard] = useState(false);
-
-      function mostrarFormCard() {
-        setOpenFormCard(true);
-     }
-
-     function fecharFormCard() {
-        setOpenFormCard(false);
-     }
-
-    return (
-        <div className="app-shell">
-            <Menu mostrarForm={mostrarForm} />
-            <Feed mostrarFormCard={mostrarFormCard}/>
-            <Form isOpen={openForm} fechaForm={fecharForm} />
-            <FormCard isOpenForm={openFormCard} fechaForm={fecharForm}/>
-        </div>
-    );
+function RotaProtegida({ children }) {
+  const temLogin = Boolean(localStorage.getItem("token"));
+  return temLogin ? children : <Navigate to="/login" replace />;
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/app"
+          element={
+            <RotaProtegida>
+              <WorkSpace />
+            </RotaProtegida>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

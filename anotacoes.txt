@@ -1,0 +1,7 @@
+//rodar o backend
+cd backend
+node server.js
+
+//rodar o frontend
+cd frontend
+npm run dev
