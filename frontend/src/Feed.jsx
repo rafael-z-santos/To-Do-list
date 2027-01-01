@@ -1,13 +1,28 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Feed.css';
 
 function Feed({ mostrarFormCard }) {
     const [listas, setListas] = useState([]);
+    const navigate = useNavigate();
 
     useEffect(() => {
         async function listarFeed() {
             try {
-                const resposta = await fetch("http://localhost:3001/listas");
+                const token = localStorage.getItem("token");
+
+                const resposta = await fetch("http://localhost:3001/listas", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (resposta.status === 401) {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("usuario");
+                    navigate("/login");
+                    return;
+                }
 
                 if (!resposta.ok) {
                     throw new Error("Falha ao buscar as listas");
@@ -21,7 +36,7 @@ function Feed({ mostrarFormCard }) {
         }
 
         listarFeed();
-    }, []);
+    }, [navigate]);
 
     return (
         <div className="cards">
@@ -32,20 +47,20 @@ function Feed({ mostrarFormCard }) {
                         key={lista.id}
                         style={{ "--card-accent": lista.cor || "#7c3aed" }}
                     >
-                    <div className="todo-header">
-                        <h3>{lista.nome}</h3>
-                        <p>{lista.descricao || "Sem descrição"}</p>
-                    </div>
+                        <div className="todo-header">
+                            <h3>{lista.nome}</h3>
+                            <p>{lista.descricao || "Sem descrição"}</p>
+                        </div>
 
-                    <div className="todo-empty">
-                        <p className="todo-empty-title">Lista disponível</p>
-                        <p className="todo-empty-text">
-                            Conteúdo pronto para ser exibido aqui.
-                        </p>
-                    </div>
+                        <div className="todo-empty">
+                            <p className="todo-empty-title">Lista disponível</p>
+                            <p className="todo-empty-text">
+                                Conteúdo pronto para ser exibido aqui.
+                            </p>
+                        </div>
 
-                    <button onClick={mostrarFormCard} className="add-task">+ Nova Atividade</button>
-                </div>
+                        <button onClick={mostrarFormCard} className="add-task">+ Nova Atividade</button>
+                    </div>
                 ))
             ) : null}
         </div>
