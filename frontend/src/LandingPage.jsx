@@ -34,7 +34,7 @@ export default function LandingPage() {
           </p>
 
           <div className="hero-cta-group">
-            <Link to="/login" className="btn-primary-pill btn-lg">
+            <Link to="/cadastro" className="btn-primary-pill btn-lg">
               + Começar agora
             </Link>
             <a href="#como-funciona" className="btn-secondary-link">

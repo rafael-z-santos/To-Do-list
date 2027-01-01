@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LandingPage from "./LandingPage";
 import Login from "./Login";
 import WorkSpace from "./WorkSpace";
+import Cadastro from "./Cadastro";
 
 function RotaProtegida({ children }) {
   const temLogin = Boolean(localStorage.getItem("token"));
@@ -14,6 +15,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/cadastro" element={<Cadastro />} />
         <Route
           path="/app"
           element={
